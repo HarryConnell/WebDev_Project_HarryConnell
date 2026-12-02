@@ -69,7 +69,8 @@
             <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="123-456-7890" required>
 
             <label for="message">Message:</label>
-            <textarea id="message" name="message" rows="4" required></textarea>
+            <textarea id="message" name="message" rows="4"></textarea>
+            <div id="messageError"></div>
 
             <button type="submit">Send Enquiry</button>
         </form>
@@ -81,10 +82,23 @@
 <script>
     const contactForm = document.getElementById("contactForm");
     const nameInput = document.getElementById("name");
+    const messageInput = document.getElementById("message");
+    const messageError = document.getElementById("messageError");
     const enquiryMessage = document.getElementById("enquiryMessage");
 
     contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
+
+        const message = messageInput.value.trim();
+        messageError.textContent = "";
+        enquiryMessage.textContent = "";
+
+        if (message.length < 5) {
+            messageError.textContent = "Please enter a message of at least 5 characters.";
+            messageInput.focus();
+            return;
+        }
+
         const name = nameInput.value.trim() || "there";
         enquiryMessage.textContent = "thank you for enquiring, " + name + "!";
         contactForm.reset();
