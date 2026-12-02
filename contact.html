@@ -20,20 +20,14 @@
 
     <section id="contact-box">
         <form id="contactForm">
-            <div>
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
-            </div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
 
-            <div>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
-            </div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
 
-            <div>
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" rows="4" required></textarea>
-            </div>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
 
             <button type="submit">Send Enquiry</button>
         </form>
@@ -44,16 +38,15 @@
 
 <script>
     const contactForm = document.getElementById("contactForm");
+    const nameInput = document.getElementById("name");
     const enquiryMessage = document.getElementById("enquiryMessage");
 
     contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
-        const name = document.getElementById("name").value.trim();
-        enquiryMessage.textContent = `thank you for enquiring, ${name}!`;
+        const name = nameInput.value.trim() || "there";
+        enquiryMessage.textContent = "thank you for enquiring, " + name + "!";
         contactForm.reset();
     });
 </script>
 </body>
-
-
 </html>
