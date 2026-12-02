@@ -164,3 +164,15 @@ label{
 @media screen and (min-width: 1025px) {
     font-size: auto;
 }
+
+.error {
+    display: block;
+    color: #c62828;
+    font-size: 0.875rem;
+    min-height: 1.1em;
+    margin-top: 4px;
+}
+
+input.invalid {
+    border-color: #c62828;
+}
